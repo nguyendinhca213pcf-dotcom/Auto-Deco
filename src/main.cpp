@@ -3,7 +3,6 @@
 #include <Geode/utils/web.hpp>
 #include <Geode/utils/async.hpp>
 #include <Geode/ui/TextInput.hpp>
-#include <Geode/ui/SimpleTextArea.hpp>
 #include <algorithm>
 #include <set>
 #include <sstream>
