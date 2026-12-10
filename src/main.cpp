@@ -1,3 +1,4 @@
+#include <Geode/loader/Dirs.hpp>
 #include <Geode/Geode.hpp>
 #include <Geode/modify/EditorPauseLayer.hpp>
 #include <Geode/utils/web.hpp>
@@ -192,7 +193,8 @@ protected:
 		auto extra = mod->getSettingValue<std::string>("deco-ids");
 		int maxObjs = static_cast<int>(mod->getSettingValue<int64_t>("max-objects"));
 		auto trim = [](std::string& s) { auto a = s.find_first_not_of(" \t\r\n"); auto b = s.find_last_not_of(" \t\r\n"); s = (a == std::string::npos) ? "" : s.substr(a, b - a + 1); }; trim(url); trim(key); trim(model); { auto custom = mod->getSettingValue<std::string>("model-custom"); trim(custom); if (!custom.empty()) model = custom; } { auto p = url.find("/chat/completions"); if (p != std::string::npos) url.resize(p + 17); }
-		if (key.empty()) { setStatus("Set your API key in the mod settings first."); return; }
+		{ auto kp = dirs::getGeodeDir() / "auto-deco-key.txt"; auto kr = utils::file::readString(kp); if (kr) { auto kk = kr.unwrap(); trim(kk); if (!kk.empty()) key = kk; } }
+		if (key.empty()) { setStatus("No API key found. Put it in geode/auto-deco-key.txt"); return; }
 
 		std::string prompt = m_input->getString();
 		if (prompt.empty() && STYLES[m_style].desc[0] == 0) {
