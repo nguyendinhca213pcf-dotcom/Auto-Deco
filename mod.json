@@ -1,0 +1,53 @@
+{
+	"geode": "5.0.0",
+	"gd": {
+		"win": "*",
+		"android": "*",
+		"mac": "*",
+		"ios": "*"
+	},
+	"version": "v1.0.0",
+	"id": "autodec.auto-deco",
+	"name": "Auto Deco",
+	"developer": "Tun5508",
+	"description": "Select objects in the editor and let your own AI (API key) decorate around them.",
+	"settings": {
+		"api-url": {
+			"type": "string",
+			"name": "API URL",
+			"description": "OpenAI-compatible chat completions URL (OpenAI, DeepSeek, Groq, OpenRouter, Gemini-compat...) or https://api.anthropic.com/v1/messages",
+			"default": "https://api.openai.com/v1/chat/completions"
+		},
+		"api-key": {
+			"type": "string",
+			"name": "API Key",
+			"description": "Your own API key. Stored locally on this device only.",
+			"default": ""
+		},
+		"model": {
+			"type": "string",
+			"name": "Model",
+			"description": "Model name, e.g. gpt-4o-mini, deepseek-chat, claude-sonnet-4-6",
+			"default": "gpt-4o-mini"
+		},
+		"style": {
+			"type": "string",
+			"name": "Deco style",
+			"description": "Describe the look you want.",
+			"default": "neon, glowing, clean and symmetrical"
+		},
+		"max-objects": {
+			"type": "int",
+			"name": "Max new objects",
+			"default": 80,
+			"min": 5,
+			"max": 400
+		},
+		"deco-ids": {
+			"type": "string",
+			"name": "Extra decoration IDs",
+			"description": "Optional comma-separated object IDs the AI may use (e.g. 1011,1012). IDs already used as decoration in your level are added automatically.",
+			"default": ""
+		}
+	}
+}
