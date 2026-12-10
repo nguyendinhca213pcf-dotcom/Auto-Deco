@@ -191,6 +191,7 @@ protected:
 		auto model = mod->getSettingValue<std::string>("model");
 		auto extra = mod->getSettingValue<std::string>("deco-ids");
 		int maxObjs = static_cast<int>(mod->getSettingValue<int64_t>("max-objects"));
+		auto trim = [](std::string& s) { auto a = s.find_first_not_of(" \t\r\n"); auto b = s.find_last_not_of(" \t\r\n"); s = (a == std::string::npos) ? "" : s.substr(a, b - a + 1); }; trim(url); trim(key); trim(model);
 		if (key.empty()) { setStatus("Set your API key in the mod settings first."); return; }
 
 		std::string prompt = m_input->getString();
@@ -262,7 +263,7 @@ protected:
 
 		g_holder.spawn(
 			req.post(url),
-			[self = WeakRef<AutoDecoPopup>(this), lel = Ref<LevelEditorLayer>(m_lel), anthropic, maxObjs, userMsg](web::WebResponse res) {
+			[self = WeakRef<AutoDecoPopup>(this), lel = Ref<LevelEditorLayer>(m_lel), anthropic, maxObjs, userMsg, url, model](web::WebResponse res) {
 				g_busy = false;
 				auto report = [&](std::string const& s) {
 					if (auto p = self.lock()) p->setStatus(s);
@@ -271,7 +272,7 @@ protected:
 				if (!res.ok()) {
 					std::string txt = res.string().unwrapOr("");
 					if (txt.size() > 140) txt.resize(140);
-					report(fmt::format("HTTP error {}: {}", res.code(), txt));
+					report(fmt::format("HTTP error {} [{} / {}]: {}", res.code(), url, model, txt));
 					return;
 				}
 				auto j = res.json();
