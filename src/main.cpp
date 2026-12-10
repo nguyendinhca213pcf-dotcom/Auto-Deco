@@ -255,7 +255,7 @@ protected:
 			req.header("Authorization", fmt::format("Bearer {}", key));
 		}
 		req.bodyJSON(body);
-		req.timeout(std::chrono::seconds(180));
+		req.timeout(asp::Duration::fromSecs(180));
 
 		g_busy = true;
 		setStatus("Asking the AI... this can take 10-60 seconds.");
