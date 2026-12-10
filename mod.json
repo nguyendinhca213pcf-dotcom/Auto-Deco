@@ -15,6 +15,7 @@
 		"api-url": {
 			"type": "string",
 			"name": "API URL",
+			"one-of": ["https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "https://openrouter.ai/api/v1/chat/completions", "https://api.openai.com/v1/chat/completions", "https://api.deepseek.com/chat/completions", "https://api.groq.com/openai/v1/chat/completions", "https://integrate.api.nvidia.com/v1/chat/completions", "https://api.anthropic.com/v1/messages"],
 			"description": "OpenAI-compatible chat completions URL (OpenAI, DeepSeek, Groq, OpenRouter, Gemini-compat...) or https://api.anthropic.com/v1/messages",
 			"default": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 		},
@@ -27,6 +28,7 @@
 		"model": {
 			"type": "string",
 			"name": "Model",
+			"one-of": ["gemini-3.5-flash-lite", "gpt-4o-mini", "deepseek-chat", "openai/gpt-oss-120b", "claude-sonnet-4-6"],
 			"description": "Model name, e.g. gpt-4o-mini, deepseek-chat, claude-sonnet-4-6",
 			"default": "gemini-3.5-flash-lite"
 		},
@@ -42,6 +44,12 @@
 			"default": 80,
 			"min": 5,
 			"max": 400
+		},
+		"model-custom": {
+			"type": "string",
+			"name": "Custom model (optional)",
+			"description": "Leave empty normally. If set, overrides the Model list.",
+			"default": ""
 		},
 		"deco-ids": {
 			"type": "string",
